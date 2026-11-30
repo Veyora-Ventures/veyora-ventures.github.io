@@ -1,70 +1,927 @@
 
-/* VENTURE CARD ALIGNMENT */
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d2c">
+<meta name="description" content="Veyora Ventures — Beyond Business. Beyond Boundaries.">
+<title>Veyora Ventures | Beyond Business. Beyond Boundaries.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#101d2c;
+  --navy2:#192b3d;
+  --gold:#c5a46a;
+  --gold-light:#dfc99e;
+  --ivory:#f7f4ed;
+  --white:#fff;
+  --ink:#202a33;
+  --muted:#68717a;
+  --line:rgba(197,164,106,.35);
+  --serif:'Cormorant Garamond',serif;
+  --sans:'DM Sans',sans-serif;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:var(--sans);
+  color:var(--ink);
+  background:var(--ivory);
+  line-height:1.7;
+}
+
+a { color:inherit; text-decoration:none; }
+
+img { max-width:100%; display:block; }
+
+.container {
+  width:min(1160px,90%);
+  margin:auto;
+}
+
+.gold { color:var(--gold); }
+
+.eyebrow {
+  color:var(--gold);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:15px;
+}
+
+.section {
+  padding:100px 0;
+}
+
+.section-heading {
+  font-family:var(--serif);
+  font-size:clamp(38px,5vw,58px);
+  line-height:1.08;
+  font-weight:600;
+  color:var(--navy);
+}
+
+.section-intro {
+  max-width:680px;
+  color:var(--muted);
+  margin-top:20px;
+}
+
+.gold-line {
+  width:65px;
+  height:2px;
+  background:var(--gold);
+  margin:25px 0;
+}
+
+/* HEADER */
+
+header {
+  background:var(--navy);
+  position:sticky;
+  top:0;
+  z-index:1000;
+  border-bottom:1px solid rgba(197,164,106,.3);
+}
+
+.navbar {
+  min-height:84px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  color:var(--white);
+}
+
+.brand img {
+  width:58px;
+  height:58px;
+  object-fit:contain;
+  flex-shrink:0;
+}
+
+.brand-name {
+  font-family:var(--serif);
+  font-size:23px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  line-height:1.1;
+}
+
+.brand-tag {
+  font-size:8px;
+  letter-spacing:1.6px;
+  color:var(--gold-light);
+  margin-top:5px;
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:27px;
+}
+
+.nav-links a {
+  color:#f2eee6;
+  font-size:12px;
+  transition:.3s;
+}
+
+.nav-links a:hover { color:var(--gold); }
+
+.menu-toggle {
+  display:none;
+  color:white;
+  background:none;
+  border:1px solid var(--line);
+  padding:8px 12px;
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height:650px;
+  display:flex;
+  align-items:center;
+  color:white;
+  background:
+    linear-gradient(90deg,rgba(9,20,32,.96),rgba(9,20,32,.76),rgba(9,20,32,.35)),
+    url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=85') center/cover;
+}
+
+.hero-content {
+  max-width:760px;
+  padding:100px 0;
+}
+
+.hero-kicker {
+  color:var(--gold-light);
+  font-size:12px;
+  letter-spacing:4px;
+  font-weight:600;
+  margin-bottom:22px;
+}
+
+.hero h1 {
+  font-family:var(--serif);
+  font-size:clamp(54px,8vw,94px);
+  line-height:.98;
+  font-weight:500;
+}
+
+.hero h1 span { color:var(--gold-light); }
+
+.hero p {
+  color:#e3e4e2;
+  max-width:610px;
+  margin:28px 0 34px;
+  font-size:15px;
+}
+
+.primary-btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px 25px;
+  background:var(--gold);
+  color:var(--navy);
+  font-weight:700;
+  font-size:12px;
+  letter-spacing:1px;
+  transition:.3s;
+}
+
+.primary-btn:hover {
+  background:var(--gold-light);
+  transform:translateY(-2px);
+}
+
+/* STORY */
+
+.story-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:center;
+}
+
+.story-image {
+  min-height:420px;
+  background:
+    url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85') center/cover;
+  border:1px solid var(--line);
+  position:relative;
+}
+
+.story-image:after {
+  content:"";
+  position:absolute;
+  inset:14px;
+  border:1px solid rgba(255,255,255,.55);
+  pointer-events:none;
+}
+
+.story-copy p {
+  color:var(--muted);
+  margin-top:17px;
+}
+
+/* VENTURES */
+
+.ventures-section {
+  background:var(--navy);
+  color:white;
+}
+
+.ventures-section .section-heading { color:white; }
+
+.ventures-section .section-intro { color:#c7cbd0; }
+
 .venture-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  align-items: stretch;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:26px;
+  align-items:stretch;
+  margin-top:48px;
 }
 
 .venture-card {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+  background:#f8f5ee;
+  color:var(--ink);
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  border:1px solid rgba(197,164,106,.45);
+  transition:transform .3s,box-shadow .3s;
+}
+
+.venture-card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 16px 35px rgba(0,0,0,.2);
+}
+
+.venture-image {
+  height:230px;
+  width:100%;
+  object-fit:cover;
 }
 
 .venture-info {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+  padding:27px;
+}
+
+.venture-number {
+  color:#a58245;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:2px;
+}
+
+.venture-info h3 {
+  font-family:var(--serif);
+  color:var(--navy);
+  font-size:31px;
+  font-weight:600;
+  line-height:1.2;
+  margin:8px 0 10px;
+}
+
+.venture-info p {
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:20px;
 }
 
 .venture-info details {
-  margin-top: auto;
-  padding-top: 16px;
+  margin-top:auto;
+  border-top:1px solid var(--line);
 }
 
-.venture-card summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 44px;
-  padding: 12px 0;
-  cursor: pointer;
-  list-style: none;
+.venture-info summary {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  min-height:52px;
+  cursor:pointer;
+  list-style:none;
+  color:var(--navy);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1px;
 }
 
-.venture-card summary::-webkit-details-marker {
-  display: none;
+.venture-info summary::-webkit-details-marker {
+  display:none;
 }
 
-.venture-card details[open] summary {
-  margin-bottom: 15px;
+.venture-info summary:after {
+  content:"+";
+  color:#a58245;
+  font-size:25px;
+  font-weight:400;
 }
 
-.venture-card details summary::after {
-  content: "+";
-  color: #C6A76A;
-  font-size: 23px;
+.venture-info details[open] summary:after {
+  content:"−";
 }
 
-.venture-card details[open] summary::after {
-  content: "−";
+.venture-info details[open] summary {
+  color:#9a783f;
 }
 
 .service-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 18px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px 16px;
+  padding:5px 0 15px;
+  animation:reveal .3s ease;
 }
 
-@media (max-width: 680px) {
+.service-list div {
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  color:#505b63;
+  font-size:12px;
+  line-height:1.5;
+}
+
+.service-list div:before {
+  content:"✦";
+  color:#b18d50;
+  flex-shrink:0;
+}
+
+@keyframes reveal {
+  from { opacity:0; transform:translateY(-6px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* Center the fifth card */
+
+.venture-card:last-child {
+  grid-column:1 / -1;
+  width:calc(50% - 13px);
+  justify-self:center;
+}
+
+/* VISION & MISSION */
+
+.values-section {
+  background:#eee9df;
+}
+
+.values-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+  margin-top:45px;
+}
+
+.value-card {
+  background:var(--white);
+  border:1px solid var(--line);
+  padding:42px;
+}
+
+.value-card h3 {
+  font-family:var(--serif);
+  color:var(--navy);
+  font-size:35px;
+  margin-bottom:15px;
+}
+
+.value-card p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* FOUNDER */
+
+.founder-section {
+  background:var(--navy);
+  color:white;
+}
+
+.founder-grid {
+  display:grid;
+  grid-template-columns:.85fr 1.15fr;
+  gap:75px;
+  align-items:center;
+}
+
+.founder-photo-wrap {
+  border:1px solid var(--gold);
+  padding:9px;
+  border-radius:3px;
+  background:rgba(255,255,255,.03);
+}
+
+.founder-photo {
+  width:100%;
+  height:470px;
+  object-fit:contain;
+  object-position:center;
+  background:#172638;
+}
+
+.founder-section .section-heading {
+  color:white;
+}
+
+.founder-name {
+  font-family:var(--serif);
+  color:white;
+  font-size:clamp(31px,4vw,47px);
+  line-height:1.2;
+  white-space:nowrap;
+  margin:15px 0 8px;
+}
+
+.founder-name small {
+  font-size:.62em;
+  font-weight:500;
+}
+
+.founder-role {
+  color:var(--gold-light);
+  font-size:12px;
+  letter-spacing:1.5px;
+}
+
+.founder-company {
+  color:#d8dce0;
+  font-size:11px;
+  letter-spacing:2px;
+  margin-top:4px;
+}
+
+.founder-copy {
+  color:#c8cdd2;
+  font-size:14px;
+  margin-top:20px;
+}
+
+.founder-motto {
+  font-family:var(--serif);
+  color:var(--gold-light);
+  font-size:27px;
+  margin-top:28px;
+}
+
+/* CONTACT */
+
+.contact-section {
+  text-align:center;
+}
+
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  max-width:760px;
+  margin:42px auto 0;
+}
+
+.contact-card {
+  background:white;
+  padding:30px 20px;
+  border:1px solid var(--line);
+}
+
+.contact-card .contact-label {
+  color:#a58245;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:700;
+  margin-bottom:8px;
+}
+
+.contact-card a {
+  color:var(--navy);
+  font-weight:600;
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+
+.contact-card a:hover { color:#a58245; }
+
+/* FOOTER */
+
+footer {
+  background:#0a1521;
+  color:white;
+  text-align:center;
+  padding:55px 20px 25px;
+}
+
+.footer-logo {
+  width:65px;
+  height:65px;
+  object-fit:contain;
+  margin:0 auto 15px;
+}
+
+.footer-title {
+  font-family:var(--serif);
+  font-size:27px;
+  letter-spacing:2px;
+}
+
+.footer-tag {
+  color:var(--gold-light);
+  font-size:9px;
+  letter-spacing:2px;
+  margin-top:5px;
+}
+
+.footer-motto {
+  color:#d3d6d9;
+  font-family:var(--serif);
+  font-size:20px;
+  margin:22px 0;
+}
+
+.footer-copy {
+  border-top:1px solid rgba(197,164,106,.25);
+  padding-top:20px;
+  color:#aeb5bc;
+  font-size:11px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px) {
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:84px;
+    left:0;
+    right:0;
+    background:var(--navy);
+    padding:20px 5%;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:17px;
+    border-top:1px solid var(--line);
+  }
+
+  .nav-links.active { display:flex; }
+
+  .menu-toggle { display:block; }
+
+  .story-grid,
+  .founder-grid {
+    grid-template-columns:1fr;
+    gap:35px;
+  }
+
+  .story-image { min-height:300px; }
+
+  .founder-photo {
+    height:420px;
+  }
+
+  .founder-photo-wrap {
+    max-width:480px;
+    margin:auto;
+  }
+
+  .founder-name {
+    white-space:normal;
+  }
+}
+
+@media(max-width:600px) {
+  .section { padding:72px 0; }
+
+  .navbar { min-height:74px; }
+
+  .brand img {
+    width:49px;
+    height:49px;
+  }
+
+  .brand-name { font-size:20px; }
+
+  .brand-tag { font-size:7px; }
+
+  .nav-links { top:74px; }
+
+  .hero { min-height:570px; }
+
+  .hero-content { padding:75px 0; }
+
+  .hero h1 { font-size:58px; }
+
   .venture-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
+    grid-template-columns:1fr;
+    gap:22px;
   }
 
-  .service-list {
-    grid-template-columns: 1fr;
+  .venture-card:last-child {
+    grid-column:auto;
+    width:100%;
   }
+
+  .venture-image { height:210px; }
+
+  .venture-info { padding:23px; }
+
+  .service-list { grid-template-columns:1fr; }
+
+  .values-grid,
+  .contact-grid {
+    grid-template-columns:1fr;
+  }
+
+  .value-card { padding:30px; }
+
+  .founder-name { font-size:35px; }
+
+  .founder-photo { height:370px; }
 }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="#home" class="brand">
+      <img src="veyora%20Ventures%20round%20logo.png" alt="Veyora Ventures Round Logo">
+      <div>
+        <div class="brand-name">VEYORA VENTURES</div>
+        <div class="brand-tag">BEYOND BUSINESS. BEYOND BOUNDARIES.</div>
+      </div>
+    </a>
+
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" onclick="toggleMenu()">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" onclick="closeMenu()">Home</a>
+      <a href="#story" onclick="closeMenu()">Who We Are</a>
+      <a href="#ventures" onclick="closeMenu()">Our Ventures</a>
+      <a href="#vision" onclick="closeMenu()">Vision & Mission</a>
+      <a href="#founder" onclick="closeMenu()">Founder</a>
+      <a href="#contact" onclick="closeMenu()">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-kicker">A VENTURE ECOSYSTEM</div>
+      <h1>Beyond<br><span>Business.</span><br>Beyond Boundaries.</h1>
+      <p>Bringing ideas, creativity, strategy and opportunities together to build meaningful experiences and lasting possibilities.</p>
+      <a class="primary-btn" href="#ventures">DISCOVER OUR VENTURES &nbsp; →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="story">
+  <div class="container story-grid">
+    <div class="story-image" role="img" aria-label="Modern professional workspace"></div>
+    <div class="story-copy">
+      <div class="eyebrow">THE VEYORA STORY</div>
+      <h2 class="section-heading">Ideas Without Limits.<br>Purpose Beyond Possibilities.</h2>
+      <div class="gold-line"></div>
+      <p>Veyora Ventures is built on a simple belief — every great possibility begins with an idea.</p>
+      <p>We bring creativity, strategy, experiences and management together to transform ambitious visions into meaningful outcomes.</p>
+      <p class="gold" style="font-weight:700;letter-spacing:1.5px;margin-top:25px;">IMAGINE. INNOVATE. EXECUTE. EVOLVE.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section ventures-section" id="ventures">
+  <div class="container">
+    <div class="eyebrow">WHAT WE DO</div>
+    <h2 class="section-heading">Our Ventures</h2>
+    <p class="section-intro">Five specialised ventures. One connected vision. Explore our services and discover what we can create together.</p>
+
+    <div class="venture-grid">
+
+      <!-- 01 EVENTS -->
+      <article class="venture-card">
+        <img class="venture-image" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85" alt="Elegant wedding event">
+        <div class="venture-info">
+          <div class="venture-number">01 / EXPERIENCES</div>
+          <h3>Veyora Events</h3>
+          <p>Thoughtfully planned celebrations and professionally managed events, designed to make every moment memorable.</p>
+          <details>
+            <summary>Discover More</summary>
+            <div class="service-list">
+              <div>Weddings</div>
+              <div>Engagements</div>
+              <div>Birthday Parties</div>
+              <div>Corporate Events</div>
+              <div>Private Celebrations</div>
+              <div>Stage & Venue Management</div>
+              <div>Theme & Decoration</div>
+              <div>Complete Event Coordination</div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- 02 MEDIA -->
+      <article class="venture-card">
+        <img class="venture-image" src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1000&q=85" alt="Professional photography">
+        <div class="venture-info">
+          <div class="venture-number">02 / CREATIVE</div>
+          <h3>Veyora Media</h3>
+          <p>Creative storytelling, visual production and digital content that bring ideas and brands to life.</p>
+          <details>
+            <summary>Discover More</summary>
+            <div class="service-list">
+              <div>Photography</div>
+              <div>Videography</div>
+              <div>Wedding Shoots</div>
+              <div>Product Photography</div>
+              <div>Corporate Photography</div>
+              <div>Event Coverage</div>
+              <div>Video Editing</div>
+              <div>Reels & Content Creation</div>
+              <div>Branding & Creative Design</div>
+              <div>Digital Media Production</div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- 03 CONSULTING -->
+      <article class="venture-card">
+        <img class="venture-image" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85" alt="Business consulting meeting">
+        <div class="venture-info">
+          <div class="venture-number">03 / STRATEGY</div>
+          <h3>Veyora Consulting</h3>
+          <p>Practical business guidance and strategic thinking to help ideas move forward with clarity and purpose.</p>
+          <details>
+            <summary>Discover More</summary>
+            <div class="service-list">
+              <div>Business Consulting</div>
+              <div>Business Planning</div>
+              <div>Startup Guidance</div>
+              <div>Business Development</div>
+              <div>Market Research</div>
+              <div>Strategic Planning</div>
+              <div>Growth Advisory</div>
+              <div>Process Improvement</div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- 04 HOSPITALITY -->
+      <article class="venture-card">
+        <img class="venture-image" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=85" alt="Premium hospitality destination">
+        <div class="venture-info">
+          <div class="venture-number">04 / JOURNEYS</div>
+          <h3>Veyora Hospitality</h3>
+          <p>Travel planning, hospitality support and destination experiences designed around meaningful journeys.</p>
+          <details>
+            <summary>Discover More</summary>
+            <div class="service-list">
+              <div>Hotel Reservations</div>
+              <div>Travel Planning</div>
+              <div>Tour Packages</div>
+              <div>Holiday Experiences</div>
+              <div>Guest Services</div>
+              <div>Hospitality Support</div>
+              <div>Destination Experiences</div>
+              <div>Travel Coordination</div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- 05 MANAGEMENT -->
+      <article class="venture-card">
+        <img class="venture-image" src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=85" alt="Professional management workspace">
+        <div class="venture-info">
+          <div class="venture-number">05 / OPERATIONS</div>
+          <h3>Veyora Management</h3>
+          <p>Structured management and dependable business support solutions that help organisations operate effectively.</p>
+          <details>
+            <summary>Discover More</summary>
+            <div class="service-list">
+              <div>Business Management</div>
+              <div>Project Management</div>
+              <div>Administration Management</div>
+              <div>Operations Management</div>
+              <div>Business Support Solutions</div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="section values-section" id="vision">
+  <div class="container">
+    <div class="eyebrow">OUR PURPOSE</div>
+    <h2 class="section-heading">Driven by Vision.<br>Defined by Purpose.</h2>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="eyebrow">01 / OUR VISION</div>
+        <h3>Think Beyond Limits</h3>
+        <p>To build a trusted and innovative venture ecosystem that creates opportunities, inspires progress and delivers meaningful value across industries.</p>
+      </div>
+      <div class="value-card">
+        <div class="eyebrow">02 / OUR MISSION</div>
+        <h3>Make Ideas Matter</h3>
+        <p>To deliver professional services, creative experiences and practical business solutions through quality, collaboration and continuous improvement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section founder-section" id="founder">
+  <div class="container founder-grid">
+    <div class="founder-photo-wrap">
+      <img class="founder-photo" src="founder%20-%20hariharan.jpg" alt="Founder Hariharan G">
+    </div>
+    <div>
+      <div class="eyebrow">THE VISION BEHIND VEYORA</div>
+      <h2 class="section-heading">Building Beyond Boundaries.</h2>
+      <div class="founder-name">HARIHARAN G <small>BE.,MBA.</small></div>
+      <div class="founder-role">Founder & Managing Director</div>
+      <div class="founder-company">VEYORA VENTURES</div>
+      <div class="gold-line"></div>
+      <p class="founder-copy">Driven by entrepreneurial ambition and a vision for meaningful growth, Hariharan established Veyora Ventures to bring diverse ideas, people and opportunities together.</p>
+      <p class="founder-copy">His approach centres on innovation, purposeful leadership, collaboration and turning possibilities into progress.</p>
+      <div class="founder-motto">One Vision. Multiple Ventures.<br>Endless Possibilities.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section contact-section" id="contact">
+  <div class="container">
+    <div class="eyebrow">LET'S CONNECT</div>
+    <h2 class="section-heading">Every Possibility<br>Begins with a Conversation.</h2>
+    <p class="section-intro" style="margin-left:auto;margin-right:auto;">Connect with Veyora Ventures to explore ideas, collaborations and opportunities.</p>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-label">EMAIL</div>
+        <a href="mailto:careers.veyoraventures@gmail.com">careers.veyoraventures@gmail.com</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-label">INSTAGRAM</div>
+        <a href="https://www.instagram.com/Veyora_Ventures/" target="_blank" rel="noopener noreferrer">@Veyora_Ventures</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <img class="footer-logo" src="veyora%20Ventures%20round%20logo.png" alt="Veyora Ventures">
+  <div class="footer-title">VEYORA VENTURES</div>
+  <div class="footer-tag">BEYOND BUSINESS. BEYOND BOUNDARIES.</div>
+  <div class="footer-motto">One Vision. Multiple Ventures. Endless Possibilities.</div>
+  <div class="footer-copy">© 2026 Veyora Ventures. All Rights Reserved.</div>
+</footer>
+
+<script>
+function toggleMenu() {
+  const nav = document.getElementById('navLinks');
+  const button = document.querySelector('.menu-toggle');
+  nav.classList.toggle('active');
+  button.setAttribute('aria-expanded', nav.classList.contains('active'));
+}
+
+function closeMenu() {
+  document.getElementById('navLinks').classList.remove('active');
+  document.querySelector('.menu-toggle').setAttribute('aria-expanded','false');
+}
+</script>
+
+</body>
+</html>
